@@ -86,7 +86,8 @@ grafik {
 }
 
 grafik bar {
-    display: flex;
+    position: relative;
+    display: block;
     width: 100%;
     height: 8px;
     overflow: hidden;
@@ -96,16 +97,20 @@ grafik bar {
 
 grafik bar span {
     display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
     height: 100%;
+    border-radius: inherit;
 }
 
 .nilai-total {
-    width: 10%;
+    width: 100%;
     background-color: #91afa3;
 }
 
 .nilai-siswa {
-    width: 100%;
+    width: 90%;
     background-color: #426b62;
 }
 
