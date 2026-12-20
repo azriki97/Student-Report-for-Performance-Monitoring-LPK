@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensei Portal</title>
+    <link rel="stylesheet" href="ps_penilaian.css">
+</head>
+
+<body>
+    <header>
+        Sensei Mode
+        <button-header>
+            <sensei>
+                <text>Ranking Portal</text>
+            </sensei>
+            <logout>
+                <text>Logout</text>
+            </logout>
+        </button-header>
+    </header>
+    <item-kiri-kanan>
+        <item-keterangan-bulan>
+            <bulan>Bulan ke</bulan>
+            <bulan-ke>1</bulan-ke>
+            <periode>Periode: Sept 2026 - Oct 2026</periode>
+        </item-keterangan-bulan>
+        <div class="dashboard-content">
+            <semi-header>
+                <item-sh>
+                    <item-sh-button>
+                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                            <circle cx="9" cy="8" r="3"></circle>
+                            <path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 4.5V20"></path>
+                        </svg>
+                        <span>Daftar Siswa</span>
+                    </item-sh-button>
+                    <item-sh-button>
+                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                            <rect x="5" y="4" width="14" height="17" rx="2"></rect>
+                            <path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"></path>
+                        </svg>
+                        <span>Penilaian</span>
+                    </item-sh-button>
+                    <item-sh-button>
+                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                            <path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v18H7.5A3.5 3.5 0 0 1 4 16.5zM4 5.5v11M8 7h8M8 11h8"></path>
+                        </svg>
+                        <span>Materi</span>
+                    </item-sh-button>
+                    <item-sh-button>
+                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                            <circle cx="12" cy="12" r="9"></circle>
+                            <path d="M12 7v5l3 2M4 4v5h5"></path>
+                        </svg>
+                        <span>Histori Kegiatan</span>
+                    </item-sh-button>
+                </item-sh>
+            </semi-header>
+            <item-feature class="assessment-actions">
+                <button type="button" class="assessment-action" id="open-category-dialog">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M12 5v14M5 12h14"></path>
+                    </svg>
+                    <span>Tambah Kategori Nilai</span>
+                </button>
+                <dialog class="category-dialog" id="category-dialog" aria-labelledby="category-dialog-title">
+                    <form class="category-form" id="category-form">
+                        <div class="category-dialog-header">
+                            <h2 id="category-dialog-title">Tambah Kategori Nilai</h2>
+                            <button type="button" class="category-dialog-close" id="close-category-dialog" aria-label="Tutup form">×</button>
+                        </div>
+                        <label class="category-field" for="kategori-nilai">
+                            Kategori nilai
+                            <input id="kategori-nilai" type="text" name="kategori-nilai" placeholder="Masukkan kategori nilai" required>
+                        </label>
+                        <fieldset class="jlpt-fieldset">
+                            <legend>Pilih kategori JLPT dan isi persentasenya</legend>
+                            <div class="jlpt-levels">
+                                <div class="jlpt-level">
+                                    <label><input id="jlpt-N5" type="checkbox" name="kategori-jlpt" value="N5"> N5</label>
+                                    <span class="jlpt-percentage"><input type="number" name="persentase-N5" min="0" max="100" step="0.01" disabled aria-label="Persentase N5"> %</span>
+                                </div>
+                                <div class="jlpt-level">
+                                    <label><input id="jlpt-N4" type="checkbox" name="kategori-jlpt" value="N4"> N4</label>
+                                    <span class="jlpt-percentage"><input type="number" name="persentase-N4" min="0" max="100" step="0.01" disabled aria-label="Persentase N4"> %</span>
+                                </div>
+                                <div class="jlpt-level">
+                                    <label><input id="jlpt-N3" type="checkbox" name="kategori-jlpt" value="N3"> N3</label>
+                                    <span class="jlpt-percentage"><input type="number" name="persentase-N3" min="0" max="100" step="0.01" disabled aria-label="Persentase N3"> %</span>
+                                </div>
+                                <div class="jlpt-level">
+                                    <label><input id="jlpt-N2" type="checkbox" name="kategori-jlpt" value="N2"> N2</label>
+                                    <span class="jlpt-percentage"><input type="number" name="persentase-N2" min="0" max="100" step="0.01" disabled aria-label="Persentase N2"> %</span>
+                                </div>
+                                <div class="jlpt-level">
+                                    <label><input id="jlpt-N1" type="checkbox" name="kategori-jlpt" value="N1"> N1</label>
+                                    <span class="jlpt-percentage"><input type="number" name="persentase-N1" min="0" max="100" step="0.01" disabled aria-label="Persentase N1"> %</span>
+                                </div>
+                            </div>
+                            <!-- <p class="percentage-hint">Total persentase kategori yang dipilih harus 100%.</p> -->
+                        </fieldset>
+                        <p class="category-form-message" id="category-form-message" role="status" aria-live="polite"></p>
+                        <button type="submit" class="category-submit">Tambah Kategori</button>
+                    </form>
+                </dialog>
+                <button type="button" class="assessment-action" id="open-assessment-dialog">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M12 5v14M5 12h14"></path>
+                    </svg>
+                    <span>Tambah Penilaian Siswa</span>
+                </button>
+                <dialog class="category-dialog assessment-dialog" id="assessment-dialog" aria-labelledby="assessment-dialog-title">
+                    <form class="category-form" id="assessment-form">
+                        <div class="category-dialog-header">
+                            <h2 id="assessment-dialog-title">Tambah Nilai Siswa</h2>
+                            <button type="button" class="category-dialog-close" id="close-assessment-dialog" aria-label="Tutup form">×</button>
+                        </div>
+                        <label class="category-field" for="assessment-category">
+                            Kategori
+                            <select id="assessment-category" name="kategori" required>
+                                <option value="" selected disabled>Pilih kategori</option>
+                                <option value="Bunpou">Bunpou</option>
+                                <option value="Bab 1">Bab 1</option>
+                                <option value="JLPT N5 Part 1">JLPT N5 Part 1</option>
+                            </select>
+                        </label>
+                        <div class="assessment-table-wrap">
+                            <table class="assessment-entry-table">
+                                <thead>
+                                    <tr>
+                                        <th scope="col">No</th>
+                                        <th scope="col">Nama</th>
+                                        <th scope="col">Nilai</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <th scope="row">Alif</th>
+                                        <td><input type="number" name="nilai-Alif" min="0" max="100" step="0.01" aria-label="Nilai Alif"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <th scope="row">Younithm</th>
+                                        <td><input type="number" name="nilai-Younithm" min="0" max="100" step="0.01" aria-label="Nilai Younithm"></td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <th scope="row">Hatsune Miku</th>
+                                        <td><input type="number" name="nilai-Hatsune-Miku" min="0" max="100" step="0.01" aria-label="Nilai Hatsune Miku"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <p class="category-form-message" id="assessment-form-message" role="status" aria-live="polite"></p>
+                        <button type="submit" class="category-submit">Submit Nilai</button>
+                    </form>
+                </dialog>
+                <button type="button" class="assessment-action download-action">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M12 3v12M7 10l5 5 5-5M4 20h16"></path>
+                    </svg>
+                    <span>Download CSV</span>
+                </button>
+            </item-feature>
+        </div>
+        <div class="data-siswa-scroll" role="region" aria-label="Daftar data siswa" tabindex="0">
+                <table class="data-siswa">
+                    <thead>
+                        <tr class="row-materi">
+                            <th scope="col">No</th>
+                            <th scope="col">Nama</th>
+                            <th scope="col">Bab 1 Kotoba</th>
+                            <th scope="col">Bunpou Te</th>
+                            <th scope="col">Bab 2 Kotoba</th>
+                            <th scope="col">Bab 3 Kotoba</th>
+                            <th scope="col" rowspan="3">Aksi</th>
+                        </tr>
+                        <tr class="row-kategori-jlpt">
+                            <th scope="col" colspan="2">Kategori JLPT</th>
+                            <th scope="col">N5 (100%)</th>
+                            <th scope="col">N5(70%) N4(30%)</th>
+                            <th scope="col">N3(100%)</th>
+                            <th scope="col">N5(70%) N4(20%) N3(10%)</th>
+                        </tr>
+                        <tr class="row-rata-rata">
+                            <th scope="col" colspan="2">Rata-Rata</th>
+                            <th scope="col">100</th>
+                            <th scope="col">84.4</th>
+                            <th scope="col">70</th>
+                            <th scope="col">90</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td>Alif</td>
+                            <td>100</td>
+                            <td>95</td>
+                            <td>100</td>
+                            <td>100</td>
+                            <td>
+                                <div class="student-actions">
+                                    <button type="button" class="action-button edit-button" aria-label="Edit Alif">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                                            <path d="M12 20h9"></path>
+                                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
+                                        </svg>
+                                        <span>Edit</span>
+                                    </button>
+                                    <button type="button" class="action-button delete-button" aria-label="Hapus Alif">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                                            <path d="M3 6h18"></path>
+                                            <path d="M8 6V4h8v2"></path>
+                                            <path d="m19 6-1 14H6L5 6"></path>
+                                            <path d="M10 11v5M14 11v5"></path>
+                                        </svg>
+                                        <span>Delete</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td>Younithm</td>
+                            <td>100</td>
+                            <td>85</td>
+                            <td>70</td>
+                            <td>80</td>
+                            <td>
+                                <div class="student-actions">
+                                    <button type="button" class="action-button edit-button" aria-label="Edit Younithm">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                                            <path d="M12 20h9"></path>
+                                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
+                                        </svg>
+                                        <span>Edit</span>
+                                    </button>
+                                    <button type="button" class="action-button delete-button" aria-label="Hapus Younithm">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                                            <path d="M3 6h18"></path>
+                                            <path d="M8 6V4h8v2"></path>
+                                            <path d="m19 6-1 14H6L5 6"></path>
+                                            <path d="M10 11v5M14 11v5"></path>
+                                        </svg>
+                                        <span>Delete</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td>3</td>
+                            <td>Hatsune Miku</td>
+                            <td>100</td>
+                            <td>85</td>
+                            <td>95</td>
+                            <td>90</td>
+                            <td>
+                                <div class="student-actions">
+                                    <button type="button" class="action-button edit-button" aria-label="Edit Hatsune Miku">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                                            <path d="M12 20h9"></path>
+                                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L8 18l-4 1 1-4Z"></path>
+                                        </svg>
+                                        <span>Edit</span>
+                                    </button>
+                                    <button type="button" class="action-button delete-button" aria-label="Hapus Hatsune Miku">
+                                        <svg aria-hidden="true" viewBox="0 0 24 24">
+                                            <path d="M3 6h18"></path>
+                                            <path d="M8 6V4h8v2"></path>
+                                            <path d="m19 6-1 14H6L5 6"></path>
+                                            <path d="M10 11v5M14 11v5"></path>
+                                        </svg>
+                                        <span>Delete</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+        </div>
+    </item-kiri-kanan>
+    <footer>
+        Alif Rizky Dev Fullstack LPK Batam Mendunia 2026 Batch 6
+    </footer>
+    <script>
+        const categoryDialog = document.getElementById("category-dialog");
+        const categoryForm = document.getElementById("category-form");
+        const categoryFormMessage = document.getElementById("category-form-message");
+
+        document.getElementById("open-category-dialog").addEventListener("click", () => {
+            categoryFormMessage.textContent = "";
+            categoryFormMessage.className = "category-form-message";
+            categoryDialog.showModal();
+        });
+
+        document.getElementById("close-category-dialog").addEventListener("click", () => {
+            categoryDialog.close();
+        });
+
+        categoryDialog.addEventListener("close", () => {
+            categoryForm.reset();
+            categoryForm.querySelectorAll('input[name="kategori-jlpt"]').forEach((checkbox) => {
+                const percentageInput = categoryForm.elements[`persentase-${checkbox.value}`];
+                percentageInput.disabled = true;
+                percentageInput.required = false;
+            });
+            categoryFormMessage.textContent = "";
+            categoryFormMessage.className = "category-form-message";
+        });
+
+        categoryDialog.addEventListener("click", (event) => {
+            if (event.target === categoryDialog) {
+                categoryDialog.close();
+            }
+        });
+
+        categoryForm.querySelectorAll('input[name="kategori-jlpt"]').forEach((checkbox) => {
+            checkbox.addEventListener("change", () => {
+                const percentageInput = categoryForm.elements[`persentase-${checkbox.value}`];
+                percentageInput.disabled = !checkbox.checked;
+                percentageInput.required = checkbox.checked;
+                if (!checkbox.checked) {
+                    percentageInput.value = "";
+                }
+            });
+        });
+
+        categoryForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const selectedLevels = [...categoryForm.querySelectorAll('input[name="kategori-jlpt"]:checked')];
+
+            if (selectedLevels.length === 0) {
+                categoryFormMessage.textContent = "Pilih minimal satu kategori JLPT.";
+                categoryFormMessage.className = "category-form-message error";
+                return;
+            }
+
+            const totalPercentage = selectedLevels.reduce((total, checkbox) => {
+                return total + Number(categoryForm.elements[`persentase-${checkbox.value}`].value);
+            }, 0);
+
+            if (Math.abs(totalPercentage - 100) > 0.001) {
+                categoryFormMessage.textContent = "Total persentase kategori yang dipilih harus berjumlah 100%.";
+                categoryFormMessage.className = "category-form-message error";
+                return;
+            }
+
+            categoryFormMessage.textContent = "Data valid. Penyimpanan kategori belum dihubungkan.";
+            categoryFormMessage.className = "category-form-message success";
+        });
+
+        const assessmentDialog = document.getElementById("assessment-dialog");
+        const assessmentForm = document.getElementById("assessment-form");
+        const assessmentFormMessage = document.getElementById("assessment-form-message");
+
+        document.getElementById("open-assessment-dialog").addEventListener("click", () => {
+            assessmentFormMessage.textContent = "";
+            assessmentFormMessage.className = "category-form-message";
+            assessmentDialog.showModal();
+        });
+
+        document.getElementById("close-assessment-dialog").addEventListener("click", () => {
+            assessmentDialog.close();
+        });
+
+        assessmentDialog.addEventListener("close", () => {
+            assessmentForm.reset();
+            assessmentFormMessage.textContent = "";
+            assessmentFormMessage.className = "category-form-message";
+        });
+
+        assessmentDialog.addEventListener("click", (event) => {
+            if (event.target === assessmentDialog) {
+                assessmentDialog.close();
+            }
+        });
+
+        assessmentForm.addEventListener("submit", (event) => {
+            event.preventDefault();
+            assessmentFormMessage.textContent = "Data nilai siap dikirim. Penyimpanan belum dihubungkan.";
+            assessmentFormMessage.className = "category-form-message success";
+        });
+    </script>
+</body>
+
+</html>
