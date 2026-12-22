@@ -382,6 +382,17 @@ item-sh-button {
     transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
+.daftar-siswa {
+    color: #ffffff;
+    background-color: #426b62;
+}
+
+.daftar-siswa:hover {
+    color: #426b62;
+    border-color: #91afa3;
+    background-color: #e8f0ec;
+}
+
 item-sh-button svg {
     width: 16px;
     height: 16px;
