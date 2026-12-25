@@ -33,8 +33,7 @@ button-header {
     font-weight: 600;
 }
 
-sensei,
-logout {
+.header-action {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -45,11 +44,11 @@ logout {
     color: #f7faf8;
     background-color: rgba(247, 250, 248, 0.12);
     cursor: pointer;
+    text-decoration: none;
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-sensei:hover,
-logout:hover {
+.header-action:hover {
     background-color: rgba(247, 250, 248, 0.24);
     transform: translateY(-1px);
 }

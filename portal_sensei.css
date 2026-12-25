@@ -33,8 +33,7 @@ button-header {
     font-weight: 600;
 }
 
-sensei,
-logout {
+.header-action {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -45,11 +44,11 @@ logout {
     color: #f7faf8;
     background-color: rgba(247, 250, 248, 0.12);
     cursor: pointer;
+    text-decoration: none;
     transition: background-color 0.2s ease, transform 0.2s ease;
 }
 
-sensei:hover,
-logout:hover {
+.header-action:hover {
     background-color: rgba(247, 250, 248, 0.24);
     transform: translateY(-1px);
 }
@@ -365,7 +364,7 @@ item-sh {
     gap: 18px;
 }
 
-item-sh-button {
+.nav-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -379,6 +378,7 @@ item-sh-button {
     cursor: pointer;
     font-size: 12px;
     font-weight: 600;
+    text-decoration: none;
     transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 
@@ -393,7 +393,7 @@ item-sh-button {
     background-color: #e8f0ec;
 }
 
-item-sh-button svg {
+.nav-link svg {
     width: 16px;
     height: 16px;
     fill: none;
@@ -403,7 +403,7 @@ item-sh-button svg {
     stroke-width: 1.7;
 }
 
-item-sh-button:hover {
+.nav-link:hover {
     border-color: #91afa3;
     background-color: #e8f0ec;
 }
