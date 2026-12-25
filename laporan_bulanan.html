@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Laporan Bulanan | Sensei Portal</title>
+    <link rel="stylesheet" href="laporan_bulanan.css">
+</head>
+
+<body>
+    <header>
+        Sensei Mode
+        <button-header>
+            <a class="header-action" href="primary.html">Ranking Portal</a>
+            <a class="header-action" href="#">Logout</a>
+        </button-header>
+    </header>
+    <main class="report-page">
+        <semi-header aria-label="Navigasi Sensei">
+            <item-sh>
+                <a class="nav-link laporan-bulanan" href="laporan_bulanan.html" aria-current="page">
+                        <svg xmlns="http://www.w3.org/2000/svg" style="display:none"><symbol xmlns="http://www.w3.org/2000/svg" class="icon" style="width: 1em;height: 1em;vertical-align: middle;fill: currentColor;overflow: hidden;" version="1.1" viewBox="0 0 1024 1024" id="svgrepo-541381">
+                            <path d="M585.045333 59.136l-3.584-0.597333c-16.213333-2.645333-34.304-5.632-53.12 1.450666a78.634667 78.634667 0 0 0-38.528 32.853334 73.557333 73.557333 0 0 0-8.96 30.08c-0.853333 8.661333-0.853333 18.816-0.853333 29.44V376.746667c0 22.826667 0 41.813333 1.28 57.386666 1.28 16.213333 4.181333 31.402667 11.52 45.781334 11.221333 22.101333 29.184 40.064 51.242667 51.285333 14.421333 7.338667 29.610667 10.24 45.824 11.52 15.573333 1.28 34.56 1.28 57.386666 1.28H871.68c10.581333 0 20.736 0 29.397333-0.853333 9.770667-0.981333 19.925333-3.2 30.08-8.96 14.293333-8.192 27.050667-23.125333 32.853334-38.528 7.082667-18.773333 4.096-36.906667 1.450666-53.12l-0.597333-3.584a459.008 459.008 0 0 0-379.818667-379.818667z m-34.133333 60.757333h0.042667c0.298667-0.128 1.024-0.426667 3.882666-0.298666 4.096 0.213333 9.514667 1.024 20.096 2.730666a395.008 395.008 0 0 1 329.472 346.837334c0.128 2.858667-0.170667 3.584-0.256 3.84v0.085333c-0.085333 0.042667-0.213333 0.341333-0.512 0.853333a16.853333 16.853333 0 0 1-4.266666 4.693334h-0.042667a24.661333 24.661333 0 0 1-4.565333 0.810666c-5.12 0.512-12.074667 0.554667-24.362667 0.554667h-221.866667c-24.405333 0-40.832 0-53.418666-1.066667-12.288-0.981333-18.133333-2.773333-22.016-4.736a53.333333 53.333333 0 0 1-23.296-23.296c-1.962667-3.882667-3.754667-9.728-4.736-21.973333-1.024-12.629333-1.066667-29.013333-1.066667-53.461333V153.6c0-12.288 0-19.2 0.554667-24.32a24.789333 24.789333 0 0 1 0.810666-4.608V124.586667c0.085333 0 0.256-0.341333 0.64-0.810667a17.578667 17.578667 0 0 1 4.906667-3.882667z m-157.312 15.530667a32 32 0 0 0-19.2-61.098667C188.373333 132.778667 53.333333 306.602667 53.333333 512c0 253.312 205.354667 458.666667 458.666667 458.666667 205.44 0 379.221333-134.997333 437.674667-321.066667a32 32 0 1 0-61.056-19.2A394.837333 394.837333 0 0 1 512 906.666667 394.666667 394.666667 0 0 1 117.333333 512a394.837333 394.837333 0 0 1 276.266667-376.576z"/></symbol></svg>
+                        <svg aria-hidden="true"><use href="#svgrepo-541381" /></svg>
+                    <span>Laporan Bulanan</span>
+                </a>
+                <a class="nav-link" href="portal_sensei.html">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <circle cx="9" cy="8" r="3"></circle>
+                        <path d="M3 20v-1a6 6 0 0 1 12 0v1M16 5.5a3 3 0 0 1 0 5.8M18 14a5 5 0 0 1 3 4.5V20"></path>
+                    </svg>
+                    <span>Daftar Siswa</span>
+                </a>
+                <a class="nav-link" href="ps_penilaian.html">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <rect x="5" y="4" width="14" height="17" rx="2"></rect>
+                        <path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h4"></path>
+                    </svg>
+                    <span>Penilaian</span>
+                </a>
+                <a class="nav-link" href="materi.html">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M4 5.5A3.5 3.5 0 0 1 7.5 2H20v18H7.5A3.5 3.5 0 0 1 4 16.5zM4 5.5v11M8 7h8M8 11h8"></path>
+                    </svg>
+                    <span>Materi</span>
+                </a>
+                <a class="nav-link" href="histori.html">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <circle cx="12" cy="12" r="9"></circle>
+                        <path d="M12 7v5l3 2M4 4v5h5"></path>
+                    </svg>
+                    <span>Histori Kegiatan</span>
+                </a>
+            </item-sh>
+        </semi-header>
+
+        <section class="report-content" aria-labelledby="report-heading">
+            <div class="report-toolbar">
+                <div>
+                    <h1 id="report-heading">Laporan Bulanan</h1>
+                    <p>Kelola laporan berdasarkan bulan dan rentang tanggal.</p>
+                </div>
+                <button type="button" class="add-report-button" aria-haspopup="dialog" aria-controls="popup-laporan-bulanan">
+                    <svg aria-hidden="true" viewBox="0 0 24 24">
+                        <path d="M12 5v14M5 12h14"></path>
+                    </svg>
+                    <span>Tambah Laporan Bulanan</span>
+                </button>
+            </div>
+
+            <list-laporan-bulanan role="region" aria-label="Daftar laporan bulanan">
+                <item-list-laporan-bulanan role="list"></item-list-laporan-bulanan>
+            </list-laporan-bulanan>
+        </section>
+    </main>
+
+    <popup-laporan-bulanan id="popup-laporan-bulanan" role="dialog" aria-modal="true" aria-labelledby="popup-report-title" tabindex="-1" hidden>
+        <div class="report-popup-content">
+            <button type="button" class="report-popup-close" aria-label="Tutup form laporan">
+                <svg aria-hidden="true" viewBox="0 0 24 24">
+                    <path d="M18 6 6 18M6 6l12 12"></path>
+                </svg>
+            </button>
+            <h2 id="popup-report-title">Tambah Laporan Bulanan</h2>
+            <form id="form-laporan-bulanan">
+                <label for="report-month">Bulan laporan</label>
+                <input type="text" id="report-month" name="month" placeholder="Contoh: Bulan 1" maxlength="48" required>
+
+                <fieldset class="report-date-range">
+                    <legend>Rentang tanggal</legend>
+                    <div class="report-date-fields">
+                        <div>
+                            <label for="report-start-date">Tanggal mulai</label>
+                            <input type="date" id="report-start-date" name="startDate" required>
+                        </div>
+                        <div>
+                            <label for="report-end-date">Tanggal akhir</label>
+                            <input type="date" id="report-end-date" name="endDate" required>
+                        </div>
+                    </div>
+                </fieldset>
+
+                <button type="submit" class="report-popup-submit">Simpan Laporan</button>
+            </form>
+        </div>
+    </popup-laporan-bulanan>
+
+    <footer>Alif Rizky Dev Fullstack LPK Batam Mendunia 2026 Batch 6</footer>
+
+    <script>
+        (() => {
+            const addButton = document.querySelector(".add-report-button");
+            const popup = document.getElementById("popup-laporan-bulanan");
+            const closeButton = popup.querySelector(".report-popup-close");
+            const form = document.getElementById("form-laporan-bulanan");
+            const list = document.querySelector("item-list-laporan-bulanan");
+            const monthInput = document.getElementById("report-month");
+            const startDateInput = document.getElementById("report-start-date");
+            const endDateInput = document.getElementById("report-end-date");
+            const popupTitle = document.getElementById("popup-report-title");
+            const submitButton = form.querySelector('[type="submit"]');
+            const focusableSelector = 'button:not(:disabled), input:not(:disabled), [tabindex]:not([tabindex="-1"])';
+            let editingCard = null;
+
+            function formatDateRange(startDate, endDate) {
+                const start = new Date(`${startDate}T00:00:00`);
+                const end = new Date(`${endDate}T00:00:00`);
+                const formatPart = new Intl.DateTimeFormat("id-ID", {
+                    day: "numeric",
+                    month: "short"
+                });
+                const formatYear = new Intl.DateTimeFormat("id-ID", {
+                    year: "numeric"
+                });
+                const startYear = formatYear.format(start);
+                const endYear = formatYear.format(end);
+                const startPart = formatPart.format(start);
+                const endPart = formatPart.format(end);
+                return startYear === endYear
+                    ? `${startPart} - ${endPart} ${endYear}`
+                    : `${startPart} ${startYear} - ${endPart} ${endYear}`;
+            }
+
+            function createFolderIcon() {
+                const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+                icon.setAttribute("aria-hidden", "true");
+                icon.setAttribute("viewBox", "0 0 24 24");
+                icon.classList.add("report-folder-icon");
+                const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                path.setAttribute("d", "M3 7.5A2.5 2.5 0 0 1 5.5 5H10l2 2h6.5A2.5 2.5 0 0 1 21 9.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 18.5z");
+                icon.append(path);
+                return icon;
+            }
+
+            function createActionButton(label, className, month) {
+                const button = document.createElement("button");
+                button.type = "button";
+                button.className = `report-action ${className}`;
+                button.setAttribute("aria-label", `${label} ${month}`);
+                button.textContent = label;
+                return button;
+            }
+
+            function createReportCard(month, startDate, endDate) {
+                const card = document.createElement("illb-report-item");
+                card.setAttribute("role", "listitem");
+                const layout = document.createElement("illb-kiri-kanan");
+                const folder = document.createElement("illb-kiri");
+                const content = document.createElement("illb-kanan");
+                const title = document.createElement("illb-title");
+                const dateRange = document.createElement("range-tanggal");
+                const actions = document.createElement("illb-support-button");
+
+                card.dataset.month = month;
+                card.dataset.startDate = startDate;
+                card.dataset.endDate = endDate;
+                folder.append(createFolderIcon());
+                title.textContent = month;
+                dateRange.textContent = formatDateRange(startDate, endDate);
+                actions.append(
+                    createActionButton("Edit", "report-edit", month),
+                    createActionButton("Hapus", "report-delete", month)
+                );
+                content.append(title, dateRange, actions);
+                layout.append(folder, content);
+                card.append(layout);
+                return card;
+            }
+
+            function openPopup(card) {
+                editingCard = card || null;
+                popupTitle.textContent = editingCard ? "Edit Laporan Bulanan" : "Tambah Laporan Bulanan";
+                submitButton.textContent = editingCard ? "Simpan Perubahan" : "Simpan Laporan";
+                form.reset();
+
+                if (editingCard) {
+                    monthInput.value = editingCard.dataset.month;
+                    startDateInput.value = editingCard.dataset.startDate;
+                    endDateInput.value = editingCard.dataset.endDate;
+                }
+
+                endDateInput.min = startDateInput.value;
+                popup.hidden = false;
+                document.body.classList.add("report-popup-open");
+                monthInput.focus();
+            }
+
+            function closePopup() {
+                popup.hidden = true;
+                document.body.classList.remove("report-popup-open");
+                editingCard = null;
+                addButton.focus();
+            }
+
+            startDateInput.addEventListener("input", () => {
+                endDateInput.min = startDateInput.value;
+                endDateInput.setCustomValidity("");
+            });
+            monthInput.addEventListener("input", () => monthInput.setCustomValidity(""));
+            endDateInput.addEventListener("input", () => endDateInput.setCustomValidity(""));
+
+            form.addEventListener("submit", event => {
+                event.preventDefault();
+                const month = monthInput.value.trim();
+                const startDate = startDateInput.value;
+                const endDate = endDateInput.value;
+
+                if (!month) {
+                    monthInput.setCustomValidity("Nama bulan wajib diisi.");
+                    monthInput.reportValidity();
+                    return;
+                }
+                if (endDate < startDate) {
+                    endDateInput.setCustomValidity("Tanggal akhir harus sama atau setelah tanggal mulai.");
+                    endDateInput.reportValidity();
+                    return;
+                }
+
+                const card = createReportCard(month, startDate, endDate);
+                if (editingCard) {
+                    editingCard.replaceWith(card);
+                } else {
+                    list.prepend(card);
+                }
+
+                form.reset();
+                closePopup();
+            });
+
+            list.addEventListener("click", event => {
+                const action = event.target.closest(".report-action");
+                if (!action) {
+                    return;
+                }
+
+                const card = action.closest("illb-report-item");
+                if (action.classList.contains("report-edit")) {
+                    openPopup(card);
+                } else if (action.classList.contains("report-delete")
+                    && window.confirm(`Hapus laporan ${card.dataset.month}?`)) {
+                    card.remove();
+                }
+            });
+
+            addButton.addEventListener("click", () => openPopup());
+            closeButton.addEventListener("click", closePopup);
+            popup.addEventListener("click", event => {
+                if (event.target === popup) {
+                    closePopup();
+                }
+            });
+            popup.addEventListener("keydown", event => {
+                if (event.key === "Escape") {
+                    closePopup();
+                    return;
+                }
+                if (event.key !== "Tab") {
+                    return;
+                }
+
+                const focusableElements = Array.from(popup.querySelectorAll(focusableSelector));
+                const firstElement = focusableElements[0];
+                const lastElement = focusableElements[focusableElements.length - 1];
+                if (event.shiftKey && document.activeElement === firstElement) {
+                    event.preventDefault();
+                    lastElement.focus();
+                } else if (!event.shiftKey && document.activeElement === lastElement) {
+                    event.preventDefault();
+                    firstElement.focus();
+                }
+            });
+
+            [
+                ["Bulan 1", "2026-09-28", "2026-10-28"],
+                ["Bulan 2", "2026-10-28", "2026-11-28"],
+                ["Bulan 3", "2026-11-28", "2026-12-28"],
+                ["Bulan 4", "2026-12-28", "2027-01-28"],
+                ["Bulan 5", "2027-01-28", "2027-02-28"]
+            ].forEach(([month, startDate, endDate]) => {
+                list.append(createReportCard(month, startDate, endDate));
+            });
+        })();
+    </script>
+</body>
+
+</html>

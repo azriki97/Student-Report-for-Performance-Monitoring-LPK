@@ -274,7 +274,6 @@ tr:hover td {
 .message-list {
     width: 90%;
     max-width: 520px;
-    max-height: 520px;
     margin: 32px auto 80px;
     overflow-y: auto;
     overscroll-behavior-y: contain;
@@ -340,14 +339,18 @@ item-kiri-kanan {
 .message-list {
     width: 100%;
     max-width: none;
-    max-height: 520px;
+    height: calc(100vh - 192px);
+    height: calc(100dvh - 192px);
     margin: 0;
 }
 
 .dashboard-content {
     display: grid;
+    grid-template-rows: auto auto minmax(0, 1fr);
     gap: 18px;
     min-width: 0;
+    height: calc(100vh - 192px);
+    height: calc(100dvh - 192px);
 }
 
 .dashboard-content > semi-header {
@@ -545,7 +548,9 @@ item-tambah-datasiswa-button:hover {
 .data-siswa-scroll {
     width: 100%;
     min-width: 0;
-    max-height: 420px;
+    min-height: 0;
+    height: 100%;
+    max-height: none;
     overflow: auto;
     overscroll-behavior: contain;
     border-radius: 12px;
@@ -664,10 +669,6 @@ item-tambah-datasiswa-button:hover {
     item-kiri-kanan {
         grid-template-columns: 1fr;
         width: calc(100% - 32px);
-    }
-
-    .message-list {
-        max-height: 280px;
     }
 
     item-body {
