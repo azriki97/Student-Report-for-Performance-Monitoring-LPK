@@ -246,7 +246,7 @@ Bulan {
     background-color: #ffffff;
     box-shadow: 0 2px 8px rgba(38, 51, 47, 0.04);
     cursor: pointer;
-    font-size: 12px;
+    font-size: 11px;
     font-weight: 600;
     transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
@@ -522,8 +522,8 @@ item-sh-button:hover {
     display: grid;
     gap: 14px;
     min-width: 0;
-    width: calc(100% - 200px);
-    margin: 0 12px;
+    width: 100%;
+    margin: 0;
     max-height: calc(100vh - var(--sticky-header-height) - var(--sticky-semi-height) - 80px);
     overflow-y: auto;
     overscroll-behavior: contain;
@@ -589,14 +589,71 @@ item-sh-button:hover {
     border-top: 1px solid #e8eee9;
 }
 
-.material-list blm-sumber,
-.material-list blm-tanggal {
-    color: #68776f;
+.material-list blm-sumber {
+    display: inline-flex;
+    align-items: center;
+    width: fit-content;
+    padding: 4px 8px;
+    border-radius: 6px;
+    color: #52635b;
+    background-color: #f3f6f4;
     font-size: 11px;
 }
 
 .material-list blm-tanggal {
+    color: #68776f;
+    font-size: 11px;
     text-align: right;
+    white-space: nowrap;
+}
+
+.materi-item-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.materi-item-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 32px;
+    padding: 6px 6px;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    background-color: transparent;
+    cursor: pointer;
+    font: inherit;
+    font-size: 11px;
+    font-weight: 600;
+    transition: background-color 0.18s ease;
+}
+
+.materi-item-action svg {
+    width: 16px;
+    height: 16px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.materi-item-action.edit-materi {
+    color: #34554e;
+}
+
+.materi-item-action.edit-materi:hover {
+    background-color: #e8f0ec;
+}
+
+.materi-item-action.delete-materi {
+    color: #a64e47;
+}
+
+.materi-item-action.delete-materi:hover {
+    background-color: #f8e9e7;
 }
 
 .material-list golongan-JLPT {
@@ -891,13 +948,12 @@ item-tambah-datasiswa-button:hover {
     }
 
     .materi-layout > setting {
-        grid-template-columns: repeat(3, minmax(0, 1fr));
+        grid-template-columns: 1fr;
         align-items: start;
     }
 
     .material-list {
-        width: calc(100% - 28px);
-        margin: 0 8px;
+        width: 100%;
     }
 
     .materi-feature-button {
@@ -951,8 +1007,7 @@ item-tambah-datasiswa-button:hover {
     }
 
     .material-list {
-        width: calc(100% - 18px);
-        margin: 0 6px;
+        width: 100%;
     }
 
     .materi-feature-title {
@@ -971,18 +1026,32 @@ item-tambah-datasiswa-button:hover {
     }
 
     .material-list layout-materi {
-        grid-template-columns: minmax(0, 1fr) minmax(48px, auto);
+        grid-template-columns: minmax(0, 1fr);
         gap: 10px;
     }
 
+    .material-list isi-materi {
+        grid-row: 2;
+    }
+
+    .material-list golongan-JLPT {
+        grid-row: 1;
+        justify-self: end;
+        min-width: 0;
+        padding: 4px 8px;
+        border-left: 0;
+        border-radius: 6px;
+    }
+
     .material-list bottom-layout-materi {
-        align-items: flex-start;
-        flex-direction: column;
-        gap: 5px;
+        align-items: center;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 8px;
     }
 
     .material-list blm-tanggal {
-        text-align: left;
+        margin-left: auto;
     }
 
     item-stats {
