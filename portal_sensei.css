@@ -514,11 +514,18 @@ item-support {
     border-left: 1px solid #d5e0da;
 }
 
-item-csv-button,
-item-tambah-datasiswa-button {
+item-csv,
+item-tambah-datasiswa {
+    display: block;
+    width: 100%;
+}
+
+.toolbar-button {
     display: flex;
     align-items: center;
     justify-content: center;
+    gap: 8px;
+    width: 100%;
     min-height: 42px;
     padding: 9px 12px;
     border: 1px solid #426b62;
@@ -526,22 +533,34 @@ item-tambah-datasiswa-button {
     color: #34554e;
     background-color: #ffffff;
     cursor: pointer;
+    font-family: inherit;
     font-size: 12px;
     font-weight: 600;
     text-align: center;
     transition: background-color 0.18s ease, color 0.18s ease;
 }
 
-item-tambah-datasiswa-button {
+.toolbar-button svg {
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+}
+
+.add-student-button {
     color: #ffffff;
     background-color: #426b62;
 }
 
-item-csv-button:hover {
+.csv-export-button:hover {
     background-color: #e8f0ec;
 }
 
-item-tambah-datasiswa-button:hover {
+.add-student-button:hover {
     background-color: #34554e;
 }
 
@@ -601,28 +620,29 @@ item-tambah-datasiswa-button:hover {
 .student-actions {
     display: flex;
     flex-wrap: wrap;
-    gap: 4px;
+    gap: 6px;
 }
 
 .action-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 3px;
-    min-height: 28px;
-    padding: 4px 5px;
-    border: 1px solid transparent;
-    border-radius: 7px;
-    background-color: transparent;
+    gap: 6px;
+    min-height: 32px;
+    padding: 5px 10px;
+    border: 1px solid;
+    border-radius: 999px;
     cursor: pointer;
     font: inherit;
     font-size: 11px;
-    transition: background-color 0.18s ease;
+    font-weight: 600;
+    box-shadow: 0 1px 3px rgba(38, 51, 47, 0.08);
+    transition: background-color 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.18s ease;
 }
 
 .action-button svg {
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
     fill: none;
     stroke: currentColor;
     stroke-linecap: round;
@@ -631,19 +651,215 @@ item-tambah-datasiswa-button:hover {
 }
 
 .edit-button {
-    color: #34554e;
+    border-color: #b9dfc7;
+    color: #237447;
+    background-color: #f0faf3;
 }
 
 .edit-button:hover {
-    background-color: #e8f0ec;
+    transform: translateY(-1px);
+    border-color: #86c59e;
+    background-color: #dff3e7;
+    box-shadow: 0 3px 8px rgba(35, 116, 71, 0.14);
 }
 
 .delete-button {
-    color: #a64e47;
+    border-color: #edc4c0;
+    color: #a33f37;
+    background-color: #fff5f4;
 }
 
 .delete-button:hover {
-    background-color: #f8e9e7;
+    transform: translateY(-1px);
+    border-color: #d9958e;
+    background-color: #fbe7e5;
+    box-shadow: 0 3px 8px rgba(163, 63, 55, 0.14);
+}
+
+.status-pill {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 72px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+    isolation: isolate;
+}
+
+.status-pill::after {
+    position: absolute;
+    z-index: -1;
+    inset: 3px;
+    border: 1px solid var(--status-outline);
+    border-radius: inherit;
+    content: "";
+}
+
+.status-aktif {
+    --status-outline: rgba(31, 104, 66, 0.38);
+    color: #1f6842;
+    background-color: #dff3e7;
+}
+
+.status-mangkir {
+    --status-outline: rgba(128, 91, 6, 0.4);
+    color: #805b06;
+    background-color: #fff1c2;
+}
+
+.status-keluar {
+    --status-outline: rgba(150, 62, 56, 0.4);
+    color: #963e38;
+    background-color: #f8e2df;
+}
+
+.status-lulus {
+    --status-outline: rgba(255, 255, 255, 0.55);
+    color: #ffffff;
+    background-color: #26332f;
+}
+
+.message-open {
+    width: 100%;
+    padding: 0;
+    border: 0;
+    color: inherit;
+    background: transparent;
+    cursor: pointer;
+    font: inherit;
+    text-align: left;
+}
+
+.message-open:hover,
+.message-open:focus-visible {
+    color: #1f6842;
+}
+
+.toolbar-button:focus-visible,
+.action-button:focus-visible,
+.message-open:focus-visible,
+.dialog-close:focus-visible,
+.dialog-submit:focus-visible {
+    outline: 3px solid rgba(66, 107, 98, 0.35);
+    outline-offset: 2px;
+}
+
+.portal-dialog {
+    width: min(520px, calc(100% - 32px));
+    max-width: none;
+    max-height: calc(100dvh - 32px);
+    padding: 0;
+    overflow: visible;
+    border: 1px solid #dce7e1;
+    border-radius: 14px;
+    color: #26332f;
+    background: #ffffff;
+    box-shadow: 0 20px 60px rgba(20, 35, 30, 0.24);
+}
+
+.portal-dialog::backdrop {
+    background: rgba(22, 37, 32, 0.56);
+}
+
+.portal-dialog-content {
+    position: relative;
+    display: grid;
+    gap: 9px;
+    max-height: calc(100dvh - 34px);
+    padding: 26px;
+    overflow-y: auto;
+    text-align: left;
+}
+
+.portal-dialog-content h2 {
+    margin: 0 44px 10px 0;
+    color: #26332f;
+    font-size: 20px;
+}
+
+.portal-dialog-content label {
+    color: #34443d;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.portal-dialog-content input,
+.portal-dialog-content select,
+.portal-dialog-content textarea {
+    width: 100%;
+    min-height: 42px;
+    padding: 9px 11px;
+    border: 1px solid #cbd8d1;
+    border-radius: 8px;
+    color: #26332f;
+    background: #ffffff;
+    font: inherit;
+    font-size: 14px;
+}
+
+.portal-dialog-content textarea {
+    min-height: 140px;
+    resize: vertical;
+}
+
+.portal-dialog-content input:focus,
+.portal-dialog-content select:focus,
+.portal-dialog-content textarea:focus {
+    outline: 3px solid rgba(66, 107, 98, 0.2);
+    border-color: #426b62;
+}
+
+.dialog-close {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    display: grid;
+    place-items: center;
+    width: 36px;
+    height: 36px;
+    padding: 0;
+    border: 1px solid #dce7e1;
+    border-radius: 8px;
+    color: #52635b;
+    background: #ffffff;
+    cursor: pointer;
+    font-size: 24px;
+}
+
+.dialog-submit {
+    min-height: 44px;
+    margin-top: 8px;
+    padding: 10px 14px;
+    border: 0;
+    border-radius: 8px;
+    color: #ffffff;
+    background: #426b62;
+    cursor: pointer;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.dialog-submit:hover {
+    background: #34554e;
+}
+
+.message-notice {
+    min-height: 0;
+    margin: 0;
+    color: #805b06;
+    font-size: 12px;
+}
+
+.message-notice:not(:empty) {
+    padding: 9px 11px;
+    border-radius: 8px;
+    background: #fff6da;
 }
 
 @media (max-width: 1000px) {
@@ -662,6 +878,10 @@ item-tambah-datasiswa-button:hover {
     item-support > item-csv,
     item-support > item-tambah-datasiswa {
         flex: 1;
+    }
+
+    .toolbar-button {
+        width: 100%;
     }
 }
 

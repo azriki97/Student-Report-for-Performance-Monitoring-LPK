@@ -6,7 +6,11 @@
   const historyList = document.querySelector(".histori-list");
   const titleInput = document.getElementById("judul-histori");
   const descriptionInput = document.getElementById("deskripsi-histori");
+  const popupTitle = document.getElementById("pht-title");
+  const submitButton = form.querySelector(".histori-popup-submit");
   const textFields = [titleInput, descriptionInput];
+  let editingCard = null;
+  let returnFocusTo = addButton;
   const focusableSelector =
     'button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])';
 
@@ -15,15 +19,49 @@
   });
 
   function openPopup() {
+    editingCard = null;
+    returnFocusTo = addButton;
+    resetForm();
     popup.hidden = false;
     document.body.classList.add("histori-popup-open");
     titleInput.focus();
   }
 
+  function openEditPopup(card, trigger) {
+    editingCard = card;
+    returnFocusTo = trigger;
+    titleInput.value = card.querySelector("hlip-title").textContent.trim();
+    descriptionInput.value = card
+      .querySelector("hlip-details")
+      .textContent.trim();
+    closeButton.setAttribute("aria-label", "Tutup form edit histori");
+    popupTitle.textContent = "Edit Histori Kegiatan";
+    submitButton.textContent = "Simpan Perubahan";
+    popup.hidden = false;
+    document.body.classList.add("histori-popup-open");
+    titleInput.focus();
+  }
+
+  function resetForm() {
+    form.reset();
+    textFields.forEach((field) => field.setCustomValidity(""));
+    closeButton.setAttribute("aria-label", "Tutup form tambah histori");
+    popupTitle.textContent = "Tambah Histori Kegiatan";
+    submitButton.textContent = "Simpan Histori";
+  }
+
   function closePopup() {
     popup.hidden = true;
     document.body.classList.remove("histori-popup-open");
-    addButton.focus();
+    resetForm();
+    editingCard = null;
+    const focusTarget = returnFocusTo;
+    returnFocusTo = addButton;
+    if (focusTarget.isConnected) {
+      focusTarget.focus();
+    } else {
+      addButton.focus();
+    }
   }
 
   function createIcon(paths) {
@@ -98,17 +136,48 @@
       }
     }
 
-    historyList.prepend(
-      createHistoryCard(titleInput.value.trim(), descriptionInput.value.trim()),
-    );
-    historyList.scrollTop = 0;
-    form.reset();
-    textFields.forEach((field) => field.setCustomValidity(""));
+    const title = titleInput.value.trim();
+    const description = descriptionInput.value.trim();
+    if (editingCard) {
+      editingCard.querySelector("hlip-title").textContent = title;
+      editingCard.querySelector("hlip-details").textContent = description;
+      editingCard
+        .querySelector(".edit-button")
+        .setAttribute("aria-label", `Edit ${title}`);
+      editingCard
+        .querySelector(".delete-button")
+        .setAttribute("aria-label", `Hapus ${title}`);
+    } else {
+      historyList.prepend(createHistoryCard(title, description));
+      historyList.scrollTop = 0;
+    }
     closePopup();
   });
 
   addButton.addEventListener("click", openPopup);
   closeButton.addEventListener("click", closePopup);
+
+  historyList.addEventListener("click", (event) => {
+    const button = event.target.closest(".histori-item-action");
+    if (!button) {
+      return;
+    }
+
+    const card = button.closest("histori-list-item-primary");
+    if (button.classList.contains("edit-button")) {
+      openEditPopup(card, button);
+      return;
+    }
+
+    if (
+      button.classList.contains("delete-button") &&
+      window.confirm(
+        `Hapus histori "${card.querySelector("hlip-title").textContent.trim()}"?`,
+      )
+    ) {
+      card.remove();
+    }
+  });
 
   popup.addEventListener("click", (event) => {
     if (event.target === popup) {

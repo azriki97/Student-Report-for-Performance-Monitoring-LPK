@@ -46,12 +46,24 @@
     return icon;
   }
 
-  function createActionButton(label, className, month) {
+  function createActionButton(label, className, month, iconPaths) {
     const button = document.createElement("button");
     button.type = "button";
     button.className = `report-action ${className}`;
     button.setAttribute("aria-label", `${label} ${month}`);
-    button.textContent = label;
+
+    const icon = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    icon.setAttribute("aria-hidden", "true");
+    icon.setAttribute("viewBox", "0 0 24 24");
+    iconPaths.forEach((pathData) => {
+      const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+      path.setAttribute("d", pathData);
+      icon.append(path);
+    });
+
+    const text = document.createElement("span");
+    text.textContent = label;
+    button.append(icon, text);
     return button;
   }
 
@@ -72,8 +84,16 @@
     title.textContent = month;
     dateRange.textContent = formatDateRange(startDate, endDate);
     actions.append(
-      createActionButton("Edit", "report-edit", month),
-      createActionButton("Hapus", "report-delete", month),
+      createActionButton("Edit", "report-edit", month, [
+        "M12 20h9",
+        "m16.5 3.5 4 4L8 20l-5 1 1-5z",
+      ]),
+      createActionButton("Hapus", "report-delete", month, [
+        "M3 6h18",
+        "M8 6V4h8v2",
+        "m19 6-1 14H6L5 6",
+        "M10 11v5M14 11v5",
+      ]),
     );
     content.append(title, dateRange, actions);
     layout.append(folder, content);

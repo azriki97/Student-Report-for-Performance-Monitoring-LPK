@@ -266,6 +266,10 @@ illb-support-button {
 }
 
 .report-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
     min-height: 34px;
     padding: 6px 10px;
     border: 1px solid #dce7e1;
@@ -276,6 +280,16 @@ illb-support-button {
     font-size: 12px;
     font-weight: 600;
     transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.report-action svg {
+    width: 14px;
+    height: 14px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
 }
 
 .report-edit {

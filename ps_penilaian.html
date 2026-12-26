@@ -189,7 +189,7 @@
                         <button type="submit" class="category-submit">Submit Nilai</button>
                     </form>
                 </dialog>
-                <button type="button" class="assessment-action download-action">
+                <button type="button" class="assessment-action download-action" id="download-assessments">
                     <svg aria-hidden="true" viewBox="0 0 24 24">
                         <path d="M12 3v12M7 10l5 5 5-5M4 20h16"></path>
                     </svg>
@@ -569,6 +569,22 @@
             </table>
         </div>
     </item-kiri-kanan>
+    <dialog class="category-dialog edit-score-dialog" id="edit-score-dialog"
+        aria-labelledby="edit-score-dialog-title">
+        <form class="category-form" id="edit-score-form">
+            <div class="category-dialog-header">
+                <h2 id="edit-score-dialog-title">Edit Data Penilaian</h2>
+                <button type="button" class="category-dialog-close" id="close-edit-score-dialog"
+                    aria-label="Tutup form edit">×</button>
+            </div>
+            <label class="category-field" for="edit-score-name">
+                Nama siswa
+                <input id="edit-score-name" name="student-name" type="text" maxlength="100" required>
+            </label>
+            <div class="edit-score-fields" id="edit-score-fields"></div>
+            <button type="submit" class="category-submit">Simpan Perubahan</button>
+        </form>
+    </dialog>
     <footer>
         Alif Rizky Dev Fullstack LPK Batam Mendunia 2026 Batch 6
     </footer>

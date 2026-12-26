@@ -1,11 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sensei Portal</title>
     <link rel="stylesheet" href="portal_sensei.css">
+    <script src="portal_sensei.js" defer></script>
 </head>
 
 <body>
@@ -101,10 +102,22 @@
                 </list-stats>
                 <item-support>
                     <item-csv>
-                        <item-csv-button>Export CSV</item-csv-button>
+                        <button type="button" class="toolbar-button csv-export-button">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <path d="M12 3v12m0 0 4-4m-4 4-4-4"></path>
+                                <path d="M5 16v4h14v-4"></path>
+                            </svg>
+                            <span>Export CSV</span>
+                        </button>
                     </item-csv>
                     <item-tambah-datasiswa>
-                        <item-tambah-datasiswa-button>Tambah Data Siswa</item-tambah-datasiswa-button>
+                        <button type="button" class="toolbar-button add-student-button">
+                            <svg aria-hidden="true" viewBox="0 0 24 24">
+                                <circle cx="9" cy="8" r="3"></circle>
+                                <path d="M3 20v-1a6 6 0 0 1 12 0v1M19 8v6m-3-3h6"></path>
+                            </svg>
+                            <span>Tambah Data Siswa</span>
+                        </button>
                     </item-tambah-datasiswa>
                 </item-support>
             </item-stats>
@@ -114,6 +127,7 @@
                         <tr>
                             <th scope="col">No</th>
                             <th scope="col">Nama</th>
+                            <th scope="col">Status Keaktifan</th>
                             <th scope="col">Sesi</th>
                             <th scope="col">Role</th>
                             <th scope="col">Pekerjaan</th>
@@ -124,6 +138,7 @@
                         <tr>
                             <td>1</td>
                             <td>Alif</td>
+                            <td>Aktif</td>
                             <td>Pagi - Malam</td>
                             <td>Developer</td>
                             <td>Job Seeker</td>
@@ -151,6 +166,7 @@
                         <tr>
                             <td>2</td>
                             <td>Claudia</td>
+                            <td>Aktif</td>
                             <td>Pagi - Malam</td>
                             <td>Sensei</td>
                             <td>Mentor JLPT</td>
@@ -178,6 +194,7 @@
                         <tr>
                             <td>3</td>
                             <td>Tinno</td>
+                            <td>Aktif</td>
                             <td>Pagi - Malam</td>
                             <td>Siswa</td>
                             <td>Jualan Ayam GORENG</td>
@@ -205,6 +222,7 @@
                         <tr>
                             <td>4</td>
                             <td>Ferdi</td>
+                            <td>Aktif</td>
                             <td>Pagi - Malam</td>
                             <td>Siswa</td>
                             <td>Unemployed Fresh Graduated</td>
@@ -232,7 +250,8 @@
                         <tr>
                             <td>5</td>
                             <td>Jerome Polin</td>
-                            <td>Pagi - Malam</td>
+                            <td>Mangkir</td>
+                            <td>Siang</td>
                             <td>Siswa</td>
                             <td>Mahasiswa</td>
                             <td>
@@ -258,10 +277,11 @@
                         </tr>
                         <tr>
                             <td>1</td>
-                            <td>Alif</td>
-                            <td>Pagi - Malam</td>
-                            <td>Developer</td>
-                            <td>Job Seeker</td>
+                            <td>Ryuu Izuna kintaro</td>
+                            <td>Keluar</td>
+                            <td>Professional</td>
+                            <td>Siswa</td>
+                            <td>Business Developer</td>
                             <td>
                                 <div class="student-actions">
                                     <button type="button" class="action-button edit-button" aria-label="Edit Alif">
@@ -285,8 +305,9 @@
                         </tr>
                         <tr>
                             <td>2</td>
-                            <td>Claudia</td>
-                            <td>Pagi - Malam</td>
+                            <td>Elizabeth Damaris</td>
+                            <td>Aktif</td>
+                            <td>Preparation</td>
                             <td>Sensei</td>
                             <td>Mentor JLPT</td>
                             <td>
@@ -313,6 +334,7 @@
                         <tr>
                             <td>3</td>
                             <td>Tinno</td>
+                            <td>Mangkir</td>
                             <td>Pagi - Malam</td>
                             <td>Siswa</td>
                             <td>Jualan Ayam GORENG</td>
@@ -340,6 +362,7 @@
                         <tr>
                             <td>4</td>
                             <td>Ferdi</td>
+                            <td>Aktif</td>
                             <td>Pagi - Malam</td>
                             <td>Siswa</td>
                             <td>Unemployed Fresh Graduated</td>
@@ -367,6 +390,7 @@
                         <tr>
                             <td>5</td>
                             <td>Jerome Polin</td>
+                            <td>Keluar</td>
                             <td>Pagi - Malam</td>
                             <td>Siswa</td>
                             <td>Mahasiswa</td>
@@ -396,6 +420,40 @@
             </div>
         </div>
     </item-kiri-kanan>
+    <dialog class="portal-dialog student-dialog" aria-labelledby="student-dialog-title">
+        <form class="portal-dialog-content" id="student-form">
+            <button type="button" class="dialog-close" aria-label="Tutup form siswa">&times;</button>
+            <h2 id="student-dialog-title">Tambah Data Siswa</h2>
+            <label for="student-name">Nama</label>
+            <input id="student-name" name="name" type="text" maxlength="100" required>
+            <label for="student-status">Status Keaktifan</label>
+            <select id="student-status" name="status" required>
+                <option value="Aktif">Aktif</option>
+                <option value="Mangkir">Mangkir</option>
+                <option value="Keluar">Keluar</option>
+                <option value="Lulus">Lulus</option>
+            </select>
+            <label for="student-session">Sesi</label>
+            <input id="student-session" name="session" type="text" maxlength="100" required>
+            <label for="student-role">Role</label>
+            <input id="student-role" name="role" type="text" maxlength="100" required>
+            <label for="student-occupation">Pekerjaan</label>
+            <input id="student-occupation" name="occupation" type="text" maxlength="150" required>
+            <button type="submit" class="dialog-submit">Simpan Data Siswa</button>
+        </form>
+    </dialog>
+    <dialog class="portal-dialog message-dialog" aria-labelledby="message-dialog-title">
+        <form class="portal-dialog-content" id="message-form">
+            <button type="button" class="dialog-close" aria-label="Tutup form pesan">&times;</button>
+            <h2 id="message-dialog-title">Kirim Pesan</h2>
+            <label for="message-subject">Subject</label>
+            <input id="message-subject" name="subject" type="text" maxlength="150" required>
+            <label for="message-body">Pesan</label>
+            <textarea id="message-body" name="message" rows="6" maxlength="2000" required></textarea>
+            <p class="message-notice" role="status" aria-live="polite"></p>
+            <button type="submit" class="dialog-submit">Kirim Pesan</button>
+        </form>
+    </dialog>
     <footer>
         Alif Rizky Dev Fullstack LPK Batam Mendunia 2026 Batch 6
     </footer>

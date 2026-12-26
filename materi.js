@@ -7,10 +7,14 @@
   const titleInput = document.getElementById("judul-materi");
   const descriptionInput = document.getElementById("deskripsi-materi");
   const sourceInput = document.getElementById("sumber-materi");
+  const popupTitle = document.getElementById("pbtm-title");
+  const submitButton = form.querySelector(".pbtm-submit");
   const textFields = [titleInput, descriptionInput, sourceInput];
   const levelInputs = Array.from(
     form.querySelectorAll('input[name="kategori-jlpt"]'),
   );
+  let editingCard = null;
+  let returnFocusTo = addButton;
   const focusableSelector =
     'button:not(:disabled), input:not(:disabled), textarea:not(:disabled), select:not(:disabled), [tabindex]:not([tabindex="-1"])';
 
@@ -27,15 +31,74 @@
   });
 
   function openPopup() {
+    editingCard = null;
+    returnFocusTo = addButton;
+    resetForm();
     popup.hidden = false;
     document.body.classList.add("popup-open");
-    popup.querySelector("#judul-materi").focus();
+    titleInput.focus();
+  }
+
+  function openEditPopup(card, trigger) {
+    editingCard = card;
+    returnFocusTo = trigger;
+    titleInput.value = card.querySelector("judul-materi").textContent.trim();
+    descriptionInput.value = card
+      .querySelector("deskripsi-materi")
+      .textContent.trim();
+    sourceInput.value = card.querySelector("blm-sumber").textContent.trim();
+
+    const levelOrder = ["N5", "N4", "N3", "N2", "N1"];
+    const selectedLevels = new Set();
+    const levelText = card
+      .querySelector("golongan-JLPT")
+      .textContent.trim();
+    levelText.split(",").forEach((group) => {
+      const range = group.match(/N([1-5])\s*-\s*N([1-5])/);
+      if (range) {
+        const firstIndex = levelOrder.indexOf(`N${range[1]}`);
+        const lastIndex = levelOrder.indexOf(`N${range[2]}`);
+        levelOrder
+          .slice(Math.min(firstIndex, lastIndex), Math.max(firstIndex, lastIndex) + 1)
+          .forEach((level) => selectedLevels.add(level));
+        return;
+      }
+
+      (group.match(/N[1-5]/g) || []).forEach((level) =>
+        selectedLevels.add(level),
+      );
+    });
+    levelInputs.forEach((input) => {
+      input.checked = selectedLevels.has(input.value);
+    });
+
+    popupTitle.textContent = "Edit Materi";
+    submitButton.textContent = "Simpan Perubahan";
+    popup.hidden = false;
+    document.body.classList.add("popup-open");
+    titleInput.focus();
+  }
+
+  function resetForm() {
+    form.reset();
+    textFields.forEach((field) => field.setCustomValidity(""));
+    levelInputs.forEach((input) => input.setCustomValidity(""));
+    popupTitle.textContent = "Tambah Materi";
+    submitButton.textContent = "Simpan Materi";
   }
 
   function closePopup() {
     popup.hidden = true;
     document.body.classList.remove("popup-open");
-    addButton.focus();
+    resetForm();
+    editingCard = null;
+    const focusTarget = returnFocusTo;
+    returnFocusTo = addButton;
+    if (focusTarget.isConnected) {
+      focusTarget.focus();
+    } else {
+      addButton.focus();
+    }
   }
 
   function createActionButton(label, className, title, iconPaths) {
@@ -124,23 +187,55 @@
       return;
     }
 
-    materialList.prepend(
-      createMaterialCard(
-        titleInput.value.trim(),
-        descriptionInput.value.trim(),
-        sourceInput.value.trim(),
-        selectedLevels,
-      ),
-    );
-    materialList.scrollTop = 0;
-    form.reset();
-    textFields.forEach((field) => field.setCustomValidity(""));
-    levelInputs.forEach((input) => input.setCustomValidity(""));
+    const title = titleInput.value.trim();
+    const description = descriptionInput.value.trim();
+    const source = sourceInput.value.trim();
+
+    if (editingCard) {
+      editingCard.querySelector("judul-materi").textContent = title;
+      editingCard.querySelector("deskripsi-materi").textContent = description;
+      editingCard.querySelector("blm-sumber").textContent = source;
+      editingCard.querySelector("golongan-JLPT").textContent =
+        selectedLevels.join(", ");
+      editingCard
+        .querySelector(".edit-materi")
+        .setAttribute("aria-label", `Edit ${title}`);
+      editingCard
+        .querySelector(".delete-materi")
+        .setAttribute("aria-label", `Hapus ${title}`);
+    } else {
+      materialList.prepend(
+        createMaterialCard(title, description, source, selectedLevels),
+      );
+      materialList.scrollTop = 0;
+    }
     closePopup();
   });
 
   addButton.addEventListener("click", openPopup);
   closeButton.addEventListener("click", closePopup);
+
+  materialList.addEventListener("click", (event) => {
+    const button = event.target.closest(".materi-item-action");
+    if (!button) {
+      return;
+    }
+
+    const card = button.closest("materi");
+    if (button.classList.contains("edit-materi")) {
+      openEditPopup(card, button);
+      return;
+    }
+
+    if (
+      button.classList.contains("delete-materi") &&
+      window.confirm(
+        `Hapus materi "${card.querySelector("judul-materi").textContent.trim()}"?`,
+      )
+    ) {
+      card.remove();
+    }
+  });
 
   popup.addEventListener("click", (event) => {
     if (event.target === popup) {
