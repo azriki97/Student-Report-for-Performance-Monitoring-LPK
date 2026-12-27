@@ -1017,7 +1017,6 @@ item-tambah-datasiswa-button:hover {
 }
 
 .edit-button:hover {
-    transform: translateY(-1px);
     border-color: #86c59e;
     background-color: #dff3e7;
     box-shadow: 0 3px 8px rgba(35, 116, 71, 0.14);
