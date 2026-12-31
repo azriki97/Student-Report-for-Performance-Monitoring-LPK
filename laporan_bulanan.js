@@ -80,6 +80,10 @@
     card.dataset.month = month;
     card.dataset.startDate = startDate;
     card.dataset.endDate = endDate;
+    const reportLink = document.createElement("a");
+    reportLink.className = "report-card-link";
+    reportLink.href = "ps_penilaian.html";
+    reportLink.setAttribute("aria-label", `Buka laporan ${month}`);
     folder.append(createFolderIcon());
     title.textContent = month;
     dateRange.textContent = formatDateRange(startDate, endDate);
@@ -97,7 +101,7 @@
     );
     content.append(title, dateRange, actions);
     layout.append(folder, content);
-    card.append(layout);
+    card.append(layout, reportLink);
     return card;
   }
 

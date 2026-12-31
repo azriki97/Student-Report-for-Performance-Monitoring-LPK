@@ -190,7 +190,17 @@ ranking th {
     z-index: 1;
 }
 
-stats-peserta {
+stats-peserta spes-keterangan{
+    font-weight: 600;
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    align-items: left;
+    justify-content: left;
+    gap: 10px;
+}
+
+stats-peserta spes-stats{
     grid-column: 2;
     grid-row: 1;
     display: block;
@@ -221,7 +231,19 @@ sp:nth-child(even) {
     background-color: #f7f9f7;
 }
 
-Item-data-nilai {
+item-data-nilai idn-keterangan{
+    font-weight: 600;
+    grid-column: 1;
+    grid-row: 2;
+    display: flex;
+    align-items: left;
+    justify-content: left;
+    gap: 10px;
+}
+
+Item-data-nilai idn-nilai{
+    color: #26332f;
+    font-weight: 600;
     grid-column: 2;
     grid-row: 2;
     display: grid;
